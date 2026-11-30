@@ -1,0 +1,11 @@
+#!/bin/sh
+# Creates one zombie process for testing proczoo, then lets it be reaped.
+#
+#   scripts/make-zombie [seconds]     (default 30)
+#
+# How: a child (`sleep 0.1`) exits while its parent has been replaced by
+# `sleep <seconds>`, which never waits for it. The child stays a zombie until
+# the parent exits; then init/launchd adopts it and reaps it.
+secs="${1:-30}"
+sh -c "sleep 0.1 & exec sleep $secs" &
+echo "zombie on the way: parent pid $!, the zombie is reaped after ${secs}s"

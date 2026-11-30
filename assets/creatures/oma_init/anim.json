@@ -1,0 +1,30 @@
+{
+  "species": "oma_init",
+  "name": "Grandma Init",
+  "credit": "proczoo",
+  "shading": "auto",
+  "sizes": {
+    "S": {
+      "file": "S.pxl",
+      "anchor": [
+        9,
+        15
+      ]
+    },
+    "L": {
+      "file": "L.pxl",
+      "anchor": [
+        15,
+        31
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "fps": 2
+    },
+    "walk": {
+      "fps": 3
+    }
+  }
+}

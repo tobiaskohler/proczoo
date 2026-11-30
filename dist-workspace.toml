@@ -1,0 +1,24 @@
+[workspace]
+members = ["cargo:."]
+
+# Release builds (https://github.com/axodotdev/cargo-dist). A release is cut
+# by pushing a version tag (v0.1.0); nothing happens before that.
+[dist]
+cargo-dist-version = "0.34.0"
+ci = "github"
+installers = ["shell", "powershell", "homebrew"]
+# The Homebrew tap repository (must exist, and the release needs a
+# HOMEBREW_TAP_TOKEN secret that can push to it).
+tap = "tobiaskohler/homebrew-proczoo"
+publish-jobs = ["homebrew"]
+formula = "proczoo"
+targets = [
+    "aarch64-apple-darwin",
+    "x86_64-apple-darwin",
+    "aarch64-unknown-linux-gnu",
+    "x86_64-unknown-linux-gnu",
+    "x86_64-pc-windows-msvc",
+]
+install-path = "CARGO_HOME"
+install-updater = false
+pr-run-mode = "plan"

@@ -1,0 +1,92 @@
+# Which process becomes which creature.
+#
+# Rules are checked in this order, and the first match wins:
+#   1. `bundles`  – the macOS app bundle the program lives in (e.g. "Google Chrome")
+#   2. `scripts`  – the script an interpreter runs (e.g. node running "claude")
+#   3. `names`    – the executable name, case-insensitive (".exe" is ignored)
+#   4. `prefixes` – the beginning of the executable name, case-insensitive
+# Within each step, rules apply in file order: put specific rules first.
+# Processes owned by other users (system services) become daemons, PID 1 is
+# Grandma Init, everything else unmatched is a critter.
+#
+# `group`:
+#   "app"    – all processes of one app (same bundle, or same-species parent
+#              chain) form ONE creature; for hydras each process is a head.
+#   "agent"  – the process and its children (shells, tests …) form one robot.
+#   "single" – every process is its own creature.
+# `tool = true`: a developer tool. Run by a coding agent, it is the agent's
+# helper (like a shell); on its own, it is a creature of its species.
+#
+# Want a new species? Add a rule and a sprite in assets/creatures/<id>/.
+
+[[rule]]
+species = "kaiju"
+group = "app"
+names = ["ollama", "llama-server", "llama-cli", "lms", "vllm", "koboldcpp", "local-ai", "mlx_lm.server", "llamafile", "jan"]
+bundles = ["Ollama", "LM Studio", "Jan", "GPT4All"]
+scripts = ["vllm", "mlx_lm.server"]
+
+[[rule]]
+species = "robot"
+group = "agent"
+names = ["claude", "codex", "gemini", "cursor-agent", "aider", "goose", "opencode", "amp", "crush", "qwen", "copilot"]
+scripts = ["claude", "cli.js", "codex", "gemini", "aider", "opencode"]
+
+# Developer tools and services. Long-running programs only (a `git` that
+# lives for a second would be nothing but eggs and goodbyes).
+[[rule]]
+species = "whale"
+group = "app"
+tool = true
+bundles = ["Docker", "OrbStack", "Rancher Desktop", "Podman Desktop"]
+names = ["dockerd", "containerd", "com.docker.backend", "com.docker.vmnetd", "docker", "colima", "limactl", "podman", "orbstack"]
+
+[[rule]]
+species = "elephant"
+group = "app"
+tool = true
+names = ["postgres", "postmaster", "mysqld", "mariadbd", "mongod", "redis-server", "valkey-server", "clickhouse-server", "influxd", "cockroach"]
+
+[[rule]]
+species = "snake"
+group = "app"
+tool = true
+names = ["python", "python3", "pythonw", "uvicorn", "gunicorn", "jupyter-lab", "jupyter-notebook", "celery"]
+prefixes = ["python3."]
+
+[[rule]]
+species = "raccoon"
+group = "app"
+tool = true
+names = ["node", "npm", "npx", "pnpm", "yarn", "bun", "deno", "tsx", "ts-node"]
+
+[[rule]]
+species = "mammoth"
+group = "app"
+tool = true
+names = ["java", "kotlin-daemon"]
+
+[[rule]]
+species = "crab"
+group = "app"
+tool = true
+names = ["cargo", "rustc", "rust-analyzer", "rustup", "cargo-watch", "bacon"]
+
+[[rule]]
+species = "hydra"
+group = "app"
+bundles = ["Google Chrome", "Google Chrome Canary", "Chromium", "Microsoft Edge", "Brave Browser", "Arc", "Firefox", "Firefox Developer Edition", "Vivaldi", "Opera", "Safari"]
+names = ["chrome", "chromium", "chromium-browser", "msedge", "brave", "firefox", "firefox-bin", "vivaldi-bin", "opera"]
+prefixes = ["Google Chrome Helper", "firefox"]
+
+# Electron apps: "looks like an app, is a browser" – a smaller hydra.
+[[rule]]
+species = "hydra"
+group = "app"
+bundles = ["Slack", "Discord", "Visual Studio Code", "Code", "Cursor", "Microsoft Teams", "Notion", "Obsidian", "Figma", "Spotify", "Claude", "ChatGPT", "WhatsApp", "Signal", "1Password", "Postman", "Windsurf"]
+names = ["slack", "discord", "code", "cursor", "teams", "notion", "obsidian", "figma", "spotify", "electron"]
+
+[[rule]]
+species = "daemon"
+group = "single"
+prefixes = ["com.apple.", "kernel_task", "svchost"]

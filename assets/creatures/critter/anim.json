@@ -1,0 +1,30 @@
+{
+  "species": "critter",
+  "name": "Critter",
+  "credit": "proczoo",
+  "shading": "auto",
+  "sizes": {
+    "S": {
+      "file": "S.pxl",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "M": {
+      "file": "M.pxl",
+      "anchor": [
+        12,
+        22
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "fps": 3
+    },
+    "walk": {
+      "fps": 8
+    }
+  }
+}

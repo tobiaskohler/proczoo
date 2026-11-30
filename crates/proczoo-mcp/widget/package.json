@@ -1,0 +1,19 @@
+{
+  "name": "proczoo-widget",
+  "private": true,
+  "version": "0.0.0",
+  "description": "The proczoo chat widget (MCP App): one self-contained HTML file.",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/fixture.mjs",
+    "host": "node testhost/testhost.mjs"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "species": "robot",
+  "name": "Robot",
+  "credit": "proczoo",
+  "shading": "auto",
+  "sizes": {
+    "S": {
+      "file": "S.pxl",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "L": {
+      "file": "L.pxl",
+      "anchor": [
+        16,
+        31
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "fps": 3
+    },
+    "walk": {
+      "fps": 8
+    }
+  }
+}

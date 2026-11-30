@@ -1,0 +1,10 @@
+/target
+node_modules/
+dist/
+.DS_Store
+*.gif
+*.mp4
+!assets/**/*.gif
+!assets/**/*.mp4
+!media/*.gif
+__pycache__/

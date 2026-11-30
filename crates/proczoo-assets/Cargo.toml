@@ -1,0 +1,21 @@
+[package]
+name = "proczoo-assets"
+description = "proczoo's sprite pipeline: palette, .pxl sprites, animation metadata, auto-shading, validation."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+png.workspace = true
+proczoo-render.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+
+[lints]
+workspace = true

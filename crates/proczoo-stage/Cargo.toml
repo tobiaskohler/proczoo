@@ -1,0 +1,22 @@
+[package]
+name = "proczoo-stage"
+description = "Draws the zoo into a palette framebuffer (enclosure, creatures, effects) and the demo story. Shared by terminal, chat widget fixtures and export."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+font8x8 = { version = "0.3.1", default-features = false }
+proczoo-assets.workspace = true
+proczoo-core.workspace = true
+proczoo-motion.workspace = true
+proczoo-render.workspace = true
+proczoo-zoo.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,30 @@
+{
+  "species": "daemon",
+  "name": "Daemon",
+  "credit": "proczoo",
+  "shading": "auto",
+  "sizes": {
+    "S": {
+      "file": "S.pxl",
+      "anchor": [
+        10,
+        15
+      ]
+    },
+    "M": {
+      "file": "M.pxl",
+      "anchor": [
+        12,
+        23
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "fps": 4
+    },
+    "walk": {
+      "fps": 8
+    }
+  }
+}

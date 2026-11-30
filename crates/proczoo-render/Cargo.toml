@@ -1,0 +1,18 @@
+[package]
+name = "proczoo-render"
+description = "Palette-indexed framebuffer plus encoders (halfblock ANSI, Kitty, PNG)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+base64.workspace = true
+gif = "0.14.2"
+png.workspace = true
+
+[lints]
+workspace = true

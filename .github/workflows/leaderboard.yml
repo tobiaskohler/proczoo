@@ -1,0 +1,77 @@
+name: Leaderboard
+
+# Records zoo censuses from issues made with the census form, updates
+# LEADERBOARD.md and index.html on the `leaderboard` branch (never on main),
+# replies in the narrator's voice and closes each issue.
+#
+# Issues are strangers' text: they reach the script only as a JSON file from
+# `gh issue list`, never through `${{ }}` inside a `run:` line. The shell only
+# ever sees issue numbers.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+jobs:
+  record:
+    if: contains(github.event.issue.labels.*.name, 'census')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # A full checkout: a sparse one would carry over into the board's
+      # worktree and leave the records out of the commit.
+      - uses: actions/checkout@v6
+      - name: Check out the leaderboard branch
+        run: |
+          git config user.name "proczoo narrator"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git fetch --depth 1 origin leaderboard; then
+            git worktree add board FETCH_HEAD
+            git -C board switch -c leaderboard
+          else
+            git worktree add --orphan -b leaderboard board
+          fi
+      # Every open census issue, not only the one that started this run:
+      # GitHub keeps one waiting run per group and cancels the others, so
+      # a burst of issues would otherwise lose some.
+      - name: Record the census issues
+        id: record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PROJECT_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          gh issue list --repo "$GITHUB_REPOSITORY" --label census --state open --limit 50 \
+            --json number,author,createdAt,body > issues.json
+          python3 .github/scripts/leaderboard.py --board board --issues issues.json \
+            --replies replies --url "$PROJECT_URL" --media media
+      - name: Publish the board
+        if: steps.record.outputs.recorded == '1'
+        run: |
+          cd board
+          git add -A
+          git -c user.name="proczoo narrator" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Census"
+          git push -q origin leaderboard
+      - name: Reply and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for status in replies/*.status; do
+            [ -e "$status" ] || continue
+            n=$(basename "$status" .status)
+            gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body-file "replies/$n.md"
+            if [ "$(cat "$status")" = recorded ]; then
+              gh issue close "$n" --repo "$GITHUB_REPOSITORY" --reason completed
+            else
+              gh issue close "$n" --repo "$GITHUB_REPOSITORY" --reason "not planned"
+            fi
+          done

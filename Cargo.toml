@@ -1,0 +1,63 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/proczoo",
+    "crates/proczoo-assets",
+    "crates/proczoo-core",
+    "crates/proczoo-probe",
+    "crates/proczoo-zoo",
+    "crates/proczoo-motion",
+    "crates/proczoo-render",
+    "crates/proczoo-stage",
+    "crates/proczoo-mcp",
+]
+default-members = ["crates/proczoo", "crates/proczoo-assets"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+authors = ["Tobias Köhler"]
+repository = "https://github.com/tobiaskohler/proczoo"
+publish = false
+
+[workspace.dependencies]
+proczoo-assets = { path = "crates/proczoo-assets" }
+proczoo-core = { path = "crates/proczoo-core" }
+proczoo-probe = { path = "crates/proczoo-probe" }
+proczoo-zoo = { path = "crates/proczoo-zoo" }
+proczoo-motion = { path = "crates/proczoo-motion" }
+proczoo-stage = { path = "crates/proczoo-stage" }
+proczoo-mcp = { path = "crates/proczoo-mcp" }
+proczoo-render = { path = "crates/proczoo-render" }
+
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.29"
+ratatui = "0.30"
+unicode-width = "0.2"
+jiff = "1"
+png = "0.18"
+rmcp = { version = "3.12", default-features = false, features = ["server", "transport-io"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sysinfo = { version = "0.40", default-features = false, features = ["system"] }
+toml = "0.9"
+tokio = { version = "1", features = ["macros", "rt", "io-std", "sync", "time"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# What release builds (dist, see dist-workspace.toml) use.
+[profile.dist]
+inherits = "release"

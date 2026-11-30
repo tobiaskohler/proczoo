@@ -1,0 +1,37 @@
+{
+  "species": "kaiju",
+  "name": "Kaiju",
+  "credit": "proczoo",
+  "shading": "auto",
+  "sizes": {
+    "S": {
+      "file": "S.pxl",
+      "anchor": [
+        12,
+        15
+      ]
+    },
+    "L": {
+      "file": "L.pxl",
+      "anchor": [
+        22,
+        30
+      ]
+    },
+    "K": {
+      "file": "K.pxl",
+      "anchor": [
+        38,
+        62
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "fps": 1
+    },
+    "walk": {
+      "fps": 4
+    }
+  }
+}

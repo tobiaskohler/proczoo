@@ -1,0 +1,30 @@
+{
+  "species": "reaper",
+  "name": "Reaper",
+  "credit": "proczoo",
+  "shading": "auto",
+  "sizes": {
+    "S": {
+      "file": "S.pxl",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "L": {
+      "file": "L.pxl",
+      "anchor": [
+        15,
+        31
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "fps": 2
+    },
+    "walk": {
+      "fps": 5
+    }
+  }
+}

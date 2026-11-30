@@ -1,0 +1,18 @@
+[package]
+name = "proczoo-probe"
+description = "Reads the OS process table into proczoo-core snapshots."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+proczoo-core.workspace = true
+sysinfo.workspace = true
+
+[lints]
+workspace = true

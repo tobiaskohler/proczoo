@@ -1,0 +1,39 @@
+[package]
+name = "proczoo"
+description = "Your running processes as a living pixel-art zoo, in the terminal and in your AI chat."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+# The Homebrew formula wants a homepage (the repository itself would be
+# flagged as redundant).
+homepage = "https://github.com/tobiaskohler/proczoo#readme"
+publish.workspace = true
+default-run = "proczoo"
+
+# Only the proczoo program is released (the library crates are internal).
+[package.metadata.dist]
+dist = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+crossterm.workspace = true
+proczoo-assets.workspace = true
+proczoo-core.workspace = true
+proczoo-probe.workspace = true
+sysinfo.workspace = true
+proczoo-mcp.workspace = true
+proczoo-motion.workspace = true
+proczoo-render.workspace = true
+proczoo-stage.workspace = true
+proczoo-zoo.workspace = true
+ratatui.workspace = true
+serde_json.workspace = true
+unicode-width.workspace = true
+jiff.workspace = true
+
+[lints]
+workspace = true

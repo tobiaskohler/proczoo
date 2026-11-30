@@ -1,0 +1,30 @@
+{
+  "species": "zombie",
+  "name": "Zombie",
+  "credit": "proczoo",
+  "shading": "auto",
+  "sizes": {
+    "S": {
+      "file": "S.pxl",
+      "anchor": [
+        8,
+        15
+      ]
+    },
+    "L": {
+      "file": "L.pxl",
+      "anchor": [
+        16,
+        30
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "fps": 2
+    },
+    "walk": {
+      "fps": 4
+    }
+  }
+}

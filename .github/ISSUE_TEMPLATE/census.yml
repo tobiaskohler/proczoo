@@ -1,0 +1,29 @@
+name: Zoo census (leaderboard)
+description: Add your zoo to the leaderboard. Easiest with `proczoo census --submit`, which fills this in.
+title: "Census"
+labels: ["census"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for counting your zoo! A bot reads this census, adds it to the
+        [leaderboard](../blob/leaderboard/LEADERBOARD.md), answers and closes the issue.
+
+        The census holds **numbers only**: no process names, no paths, no user names.
+        Records are unverified, like all great zoology. One census per day; a new
+        one replaces your last.
+  - type: textarea
+    id: census
+    attributes:
+      label: Census
+      description: Filled in by `proczoo census --submit`. Please don't edit the lines.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Public
+      options:
+        - label: I understand this issue is public
+          required: true

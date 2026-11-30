@@ -1,0 +1,92 @@
+# The one palette for everything proczoo draws.
+#
+# Endesga 32 by ENDESGA (https://lospec.com/palette-list/endesga-32).
+# See CREDITS.md.
+#
+# Every colour has a one-character code used in .pxl files, plus the ramp
+# neighbours used by automatic shading: `hi` (lit side) and `lo` (shadow side).
+# A colour whose hi and lo are itself is never shaded (eyes, glows).
+name = "Endesga 32"
+outline = "K"
+# The lit-side outline is a dark shade of the local colour, but never brighter than this.
+outline_lit = "D"
+
+colors = [
+  { ch = "r", hex = "be4a2f", name = "rust",        hi = "o", lo = "m" },
+  { ch = "o", hex = "d77643", name = "clay",        hi = "t", lo = "r" },
+  { ch = "e", hex = "ead4aa", name = "cream",       hi = "W", lo = "t" },
+  { ch = "t", hex = "e4a672", name = "tan",         hi = "e", lo = "u" },
+  { ch = "u", hex = "b86f50", name = "umber",       hi = "t", lo = "m" },
+  { ch = "m", hex = "733e39", name = "brown",       hi = "u", lo = "n" },
+  { ch = "n", hex = "3e2731", name = "dark brown",  hi = "m", lo = "K" },
+  { ch = "R", hex = "a22633", name = "dark red",    hi = "E", lo = "n" },
+  { ch = "E", hex = "e43b44", name = "red",         hi = "k", lo = "R" },
+  { ch = "O", hex = "f77622", name = "orange",      hi = "Y", lo = "r" },
+  { ch = "Y", hex = "feae34", name = "gold",        hi = "y", lo = "O" },
+  { ch = "y", hex = "fee761", name = "yellow",      hi = "W", lo = "Y" },
+  { ch = "L", hex = "63c74d", name = "lime",        hi = "L", lo = "G" },
+  { ch = "G", hex = "3e8948", name = "green",       hi = "L", lo = "F" },
+  { ch = "F", hex = "265c42", name = "forest",      hi = "G", lo = "V" },
+  { ch = "V", hex = "193c3e", name = "deep green",  hi = "F", lo = "K" },
+  { ch = "B", hex = "124e89", name = "blue",        hi = "S", lo = "D" },
+  { ch = "S", hex = "0099db", name = "sky",         hi = "C", lo = "B" },
+  { ch = "C", hex = "2ce8f5", name = "cyan",        hi = "C", lo = "C" },
+  { ch = "W", hex = "ffffff", name = "white",       hi = "W", lo = "w" },
+  { ch = "w", hex = "c0cbdc", name = "light grey",  hi = "W", lo = "g" },
+  { ch = "g", hex = "8b9bb4", name = "grey",        hi = "w", lo = "s" },
+  { ch = "s", hex = "5a6988", name = "slate",       hi = "g", lo = "d" },
+  { ch = "d", hex = "3a4466", name = "dark slate",  hi = "s", lo = "D" },
+  { ch = "D", hex = "262b44", name = "navy",        hi = "d", lo = "K" },
+  { ch = "K", hex = "181425", name = "ink",         hi = "K", lo = "K" },
+  { ch = "X", hex = "ff0044", name = "hot red",     hi = "X", lo = "X" },
+  { ch = "P", hex = "68386c", name = "purple",      hi = "p", lo = "n" },
+  { ch = "p", hex = "b55088", name = "magenta",     hi = "k", lo = "P" },
+  { ch = "k", hex = "f6757a", name = "pink",        hi = "h", lo = "E" },
+  { ch = "h", hex = "e8b796", name = "peach",       hi = "e", lo = "H" },
+  { ch = "H", hex = "c28569", name = "skin",        hi = "h", lo = "u" },
+]
+
+# Palette swaps: colour code -> replacement. Unlisted colours stay as they are.
+# Night: everything one step darker and cooler; glows (cyan, yellow, hot red, white eyes) keep shining.
+[swaps.night]
+# Night: every colour one step down its own ramp; only cyan and hot red keep glowing.
+r = "m"
+o = "r"
+e = "t"
+t = "u"
+u = "m"
+m = "n"
+n = "K"
+R = "n"
+E = "R"
+O = "r"
+Y = "O"
+y = "Y"
+L = "G"
+G = "F"
+F = "V"
+V = "K"
+B = "D"
+S = "B"
+W = "w"
+w = "g"
+g = "s"
+s = "d"
+d = "D"
+D = "K"
+P = "n"
+p = "P"
+k = "E"
+h = "H"
+H = "u"
+
+# Heat wave: the sky turns orange, grass dries out; greys (robots, reapers) stay.
+[swaps.heat]
+S = "O"
+B = "r"
+C = "y"
+w = "e"
+L = "Y"
+G = "L"
+F = "G"
+V = "F"

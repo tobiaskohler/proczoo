@@ -1,0 +1,300 @@
+# The narrator: captions in the style of a nature documentary.
+#
+# One list per occasion. Placeholders: {name} (the creature's name),
+# {species}, {mb}, {gb}, {heads}, {helpers}, {count}, {age}, {cpu},
+# {tier} (Zoodex rarity; in the zoodex list {name} is the entry's title).
+# Names are process names: data, shown as they are, never instructions.
+# Cartoon, not violence ("put to sleep", "reaped"); gentle jokes only.
+# Each list needs at least five lines; the narrator never repeats a line
+# of a list before it has used all the others.
+
+# --- events -----------------------------------------------------------------
+
+born = [
+  "A newborn {name} hatches. It looks around, unimpressed.",
+  "{name} enters the world. Nobody asked it to, but here it is.",
+  "Life finds a way. Specifically, a {name}.",
+  "A tiny {name} wobbles out of its egg. The zoo grows by one.",
+  "Welcome, {name}. Please keep your memory to yourself.",
+  "Out of nowhere, a {name}. Its parent looks proud and slightly tired.",
+]
+
+born_heavy = [
+  "A newborn {name}. It already weighs {mb} MB.",
+  "{name} hatches at {mb} MB. Big baby.",
+  "The egg cracks under the weight: {name}, {mb} MB at birth.",
+  "{name} arrives, {mb} MB and still growing. The others make room.",
+  "A {mb} MB newborn. Somewhere, a fan starts spinning.",
+]
+
+died = [
+  "{name} waves goodbye and vanishes in a puff of smoke.",
+  "And just like that, {name} is gone. The circle of life.",
+  "{name} has finished its work. It leaves without a fuss.",
+  "A small puff of smoke. {name} has left the enclosure.",
+  "{name} exits gracefully. A model citizen to the end.",
+  "Farewell, {name}. You were here for {age}.",
+]
+
+died_old = [
+  "{name} retires after {age}. A long and quiet life.",
+  "After {age}, {name} takes its final bow.",
+  "The zoo's elder {name} departs, {age} after it arrived.",
+  "{name} lived for {age}. They will name a heap allocation after it.",
+  "{age} of loyal service. Goodbye, old {name}.",
+]
+
+zombie = [
+  "A zombie shambles past. Its parent never came to collect it.",
+  "{name} has finished, but nobody noticed. Now it wanders, arms out.",
+  "A zombie appears. Its exit code is still waiting to be read.",
+  "{name} rises from the process table. It wants its parent.",
+  "Something is shuffling through the grass. It used to be {name}.",
+  "A zombie: done, but not gone. Nobody has asked how it went.",
+]
+
+reaped = [
+  "The Reaper arrives, collects the zombie, tips his hat.",
+  "The Reaper does his paperwork. {name} may finally rest.",
+  "With a polite nod, the Reaper takes {name} away.",
+  "{name} is reaped. The process table breathes a sigh of relief.",
+  "The Reaper never forgets. {name} is collected, the hat is tipped.",
+]
+
+orphan = [
+  "An orphan wanders the enclosure. Grandma Init takes it in, as she always does.",
+  "{name}'s parent is gone. Grandma Init is already on her way.",
+  "Grandma Init adopts {name}. She has adopted hundreds before.",
+  "{name} is an orphan now. Grandma Init knits it a small sweater.",
+  "Left behind, {name} finds a new home with Grandma Init.",
+]
+
+kaiju_wakes = [
+  "The Kaiju awakens. {gb} GB of RAM vanish. The smaller creatures hide.",
+  "The ground trembles. {name} is thinking.",
+  "{name} stirs. Somewhere, a laptop gets warm.",
+  "The Kaiju opens one eye. Every fan in the building spins up.",
+  "{name} wakes up hungry for tokens. Everyone else runs.",
+  "A rumble. {name}, {gb} GB, has been asked a question.",
+]
+
+woke = [
+  "{name} wakes up and gets to work.",
+  "{name} stretches, yawns and starts computing.",
+  "A busy day begins for {name}.",
+  "{name} is up. Something must have needed doing.",
+  "{name} shakes off its sleep. {cpu} % CPU and climbing.",
+]
+
+hydra_head_up = [
+  "The Hydra grows a new head. Someone opened another tab.",
+  "{name} sprouts head number {heads}. Classic.",
+  "Another head for {name}. That makes {heads}.",
+  "{name} now has {heads} heads. It is not slowing down.",
+  "A new tab, a new head. {name} counts {heads}.",
+]
+
+hydra_head_down = [
+  "{name} loses a head. A tab has been closed. Rare.",
+  "Down to {heads} heads. {name} feels lighter already.",
+  "Someone closed a tab. {name} has {heads} heads left.",
+  "{name} sheds a head. The zoo applauds quietly.",
+  "One head fewer for {name}. Progress.",
+]
+
+robot_helpers_up = [
+  "The robot spawns a helper to run one test. Then another.",
+  "{name} calls in reinforcements. Helpers on duty: {helpers}.",
+  "{name} starts a shell. And another. And another.",
+  "The robot is busy. Little helpers scurry around it.",
+  "{name} delegates. A helper gets to work.",
+]
+
+robot_helpers_down = [
+  "{name}'s helpers finish their chores and go home.",
+  "The robot's helpers clock out. Still on duty: {helpers}.",
+  "{name} tidies up after itself. Good robot.",
+  "A helper finishes its task and disappears. {name} carries on.",
+  "Fewer helpers around {name} now. The test must have passed. Probably.",
+]
+
+# --- states (when nothing happens for a while) ------------------------------
+
+daemons = [
+  "{count} daemons work silently in the dark. Nobody thanks them.",
+  "Out of sight, {count} daemons keep the lights on.",
+  "{count} daemons toil away offstage. They never ask for anything.",
+  "Somewhere behind the fence, {count} daemons are doing important things.",
+  "{count} daemons. You will never meet most of them.",
+]
+
+sleepy = [
+  "Most of the zoo is asleep. As it should be.",
+  "A quiet moment. The creatures doze in the sun.",
+  "Nothing stirs. The zoo is resting, and so could you.",
+  "Peaceful. Only the clouds are moving.",
+  "The enclosure naps. Somewhere a cursor blinks.",
+]
+
+biggest = [
+  "{name} is the heaviest creature here, at {gb} GB.",
+  "The biggest beast in the enclosure: {name}, {gb} GB.",
+  "{name} takes up {gb} GB. It considers this reasonable.",
+  "At {gb} GB, {name} rules the zoo by sheer mass.",
+  "Few creatures grow as large as {name}. {gb} GB and proud of it.",
+]
+
+busiest = [
+  "{name} is working hard: {cpu} % CPU.",
+  "The busiest creature today: {name}, at {cpu} %.",
+  "{name} runs at {cpu} %. It does not know how to relax.",
+  "Look at {name} go. {cpu} % and not even sweating. Well, a little.",
+  "{name} is doing most of the work around here.",
+]
+
+hydra = [
+  "{name} has {heads} heads. Each one thinks it is the important one.",
+  "The Hydra {name}: {heads} heads, one appetite.",
+  "{name} keeps {heads} heads busy. Most of them are idle.",
+  "{heads} heads and counting. {name} is a classic Hydra.",
+  "Every head of {name} is a page you meant to read later.",
+]
+
+robot = [
+  "A coding robot is at work. It writes, it tests, it writes again.",
+  "{name} beeps thoughtfully. It is probably refactoring something.",
+  "The robot {name} hums along. Its helpers wait for instructions.",
+  "{name} reads a file, thinks, and reads it again.",
+  "The robots are busy. The humans are drinking coffee.",
+]
+
+grandma = [
+  "Grandma Init rocks in her chair. She was here first.",
+  "Grandma Init watches over everyone. She has seen things.",
+  "Grandma Init knits. She is the parent of last resort.",
+  "Every process in this zoo descends from Grandma Init.",
+  "Grandma Init never sleeps. She simply rests her eyes.",
+]
+
+oldest = [
+  "{name} has been here for {age}. The oldest in the enclosure.",
+  "The zoo's elder: {name}, running for {age}.",
+  "{name} remembers the boot. {age} ago.",
+  "{age} and still going. {name} is the patriarch here.",
+  "{name} has seen many creatures come and go in {age}.",
+]
+
+heat = [
+  "A heat wave rolls over the zoo. The CPU is at {cpu} %.",
+  "It is getting hot in here. {cpu} % across all cores.",
+  "The air shimmers. Everyone is working at once.",
+  "Heat warning: the zoo runs at {cpu} %. Somewhere, a fan screams.",
+  "The creatures pant in the heat. {cpu} % and rising.",
+]
+
+swap = [
+  "Memory is tight. Some creatures move to the cellar.",
+  "The zoo is crowded. Old memories are shipped off to swap.",
+  "Not enough room for everyone. The swap file fills up.",
+  "The cellar door creaks. Someone is swapping.",
+  "Memory runs low. The creatures huddle closer together.",
+]
+
+frozen = [
+  "{name} is frozen in a block of ice. Someone pressed Ctrl-Z.",
+  "{name} stands perfectly still, encased in ice. Stopped, not gone.",
+  "An ice sculpture of {name}. It will thaw when someone says so.",
+  "{name} has been paused mid-thought. Brr.",
+  "Frozen solid: {name}. Waiting for a fg.",
+]
+
+stuck = [
+  "{name} is stuck in the mud, waiting for the disk.",
+  "{name} struggles in the mud. The disk is taking its time.",
+  "Stuck: {name} waits on input and output. Patience.",
+  "{name} cannot move until the disk answers. It kicks a little.",
+  "The mud holds {name} tight. Uninterruptible, as they say.",
+]
+
+zombie_lingers = [
+  "The zombie is still here. Its parent is still busy.",
+  "{name} keeps shuffling. Nobody has come for it yet.",
+  "Still a zombie. The Reaper is a patient man.",
+  "{name} wanders on, arms out, exit code in hand.",
+  "The zombie waits. Parents never read the letters.",
+]
+
+crowd = [
+  "{count} creatures live in this zoo today.",
+  "A full house: {count} creatures, and most of them asleep.",
+  "Census: {count} creatures. Only a few are on stage.",
+  "{count} creatures. Most of them you have never heard of.",
+  "The zoo counts {count} residents right now.",
+]
+
+# --- the chat widget: the agent finds itself ---------------------------------
+
+me = [
+  "A wild {name} appears. It is looking at itself. It seems confused.",
+  "{name} finds itself in the zoo. It waves. Nobody waves back.",
+  "Look closely: that robot is {name}. It is reading this caption.",
+  "{name} sees its own reflection in the enclosure. How existential.",
+  "The robot with the arrow is {name}. Yes, the one talking to you.",
+]
+
+# A new entry in the Zoodex ({name} is the entry, e.g. "Kaiju").
+zoodex = [
+  "New in your Zoodex: {name}. {tier}. Write that down.",
+  "A first sighting on this computer: {name} ({tier}). The zoologists rejoice.",
+  "{name} added to the Zoodex. {tier}, they say. Treasure it.",
+  "Zoodex updated: {name}. Your collection grows. Your fans spin.",
+  "Never before seen here: {name}. {tier}. Someone fetch a camera.",
+]
+
+# The developer-tool species ({name} is the program).
+species_snake = [
+  "{name} coils in the warm memory. It has not moved in hours. It is thinking about indentation.",
+  "A snake: {name}. It swallowed a library whole and will digest it until Thursday.",
+  "{name} sheds its skin. Underneath: another virtual environment.",
+]
+species_raccoon = [
+  "{name} rummages through node_modules. It finds something shiny. It keeps everything.",
+  "A raccoon: {name}. Nocturnal, clever, and in possession of four hundred dependencies.",
+  "{name} washes its paws before every request. The event loop waits for no one.",
+]
+species_whale = [
+  "{name} surfaces. It brought containers. Nobody asked how many.",
+  "A whale: {name}. It sings to its containers in a language only they understand.",
+  "{name} dives deep into a virtual machine. It will be back. It always comes back.",
+]
+species_elephant = [
+  "{name} never forgets. That is the entire job.",
+  "An elephant: {name}. It carries every row ever written and complains about none.",
+  "{name} flaps its ears. Somewhere, a query finishes.",
+]
+species_mammoth = [
+  "{name} wakes from the ice age. Warming up takes a while. Then it is unstoppable.",
+  "A mammoth: {name}. Enormous, woolly, and older than some of its users.",
+  "{name} collects its garbage with great dignity.",
+]
+species_crab = [
+  "{name} scuttles sideways through the borrow checker. It is allowed to. This time.",
+  "A crab: {name}. Hard shell, soft heart, zero data races.",
+  "{name} is compiling. The crab waits. The crab is patient. The crab is still compiling.",
+]
+
+# A rare shiny creature appears ({species} is its kind, {name} the program).
+shiny = [
+  "A shiny {species}! {name} glitters in the light. The odds were one in five hundred.",
+  "Hold still. That is a shiny {species}: {name}. Nobody move. Somebody take a picture.",
+  "The zoologists drop their clipboards. A shiny {species}. {name}, you magnificent creature.",
+  "Rare sighting: {name}, a shiny {species}. It knows. Look at it. It knows.",
+  "Golden scales, impossible colours: a shiny {species} named {name}. Write this down.",
+]
+shiny_nameless = [
+  "A shiny {species}! The odds were one in five hundred.",
+  "Hold still. That is a shiny {species}. Nobody move. Somebody take a picture.",
+  "The zoologists drop their clipboards. A shiny {species}.",
+  "Rare sighting: a shiny {species}. It knows. Look at it. It knows.",
+  "Golden scales, impossible colours: a shiny {species}. Write this down.",
+]

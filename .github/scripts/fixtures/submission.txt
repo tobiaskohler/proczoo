@@ -1,0 +1,9 @@
+proczoo-census v1
+date 2026-11-29
+creatures 412
+hydra_heads 38
+kaiju_gb 21.8
+robots 4
+zombies 3
+oldest_days 41
+zoodex 9/17

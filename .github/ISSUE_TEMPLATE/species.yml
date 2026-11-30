@@ -1,0 +1,30 @@
+name: Request a species
+description: A program that deserves its own creature in the zoo.
+title: "Species: "
+labels: ["species request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Want to draw it yourself? See [CONTRIBUTING.md](../blob/main/CONTRIBUTING.md):
+        a new species is a rule, a sprite and three narrator lines. Look for the
+        label `good first species`.
+  - type: input
+    id: programs
+    attributes:
+      label: Which programs?
+      description: Process or app names (e.g. "docker", "Docker Desktop").
+    validations:
+      required: true
+  - type: textarea
+    id: creature
+    attributes:
+      label: What creature, and why?
+      description: What it looks like, how it behaves when busy or asleep. Jokes welcome.
+    validations:
+      required: true
+  - type: textarea
+    id: captions
+    attributes:
+      label: Narrator lines (optional)
+      description: Nature-documentary style, e.g. "The whale surfaces for air. It brought 40 containers."
