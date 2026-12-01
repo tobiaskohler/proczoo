@@ -5,10 +5,10 @@
 **Your running processes as a living pixel-art zoo, in the terminal and in your AI chat.**
 
 ```sh
-cargo install --git https://github.com/tobiaskohler/proczoo proczoo
+brew install tobiaskohler/proczoo/proczoo
 ```
 
-<sub>Needs [Rust](https://rustup.rs). Ready-made downloads for macOS, Linux and Windows (and Homebrew) are coming with the first release.</sub>
+<sub>Or: `curl --proto '=https' --tlsv1.2 -LsSf https://github.com/tobiaskohler/proczoo/releases/latest/download/proczoo-installer.sh | sh` · Windows: `powershell -c "irm https://github.com/tobiaskohler/proczoo/releases/latest/download/proczoo-installer.ps1 | iex"` · From source: `cargo install --git https://github.com/tobiaskohler/proczoo proczoo`</sub>
 
 Then run `proczoo`. Your local LLM is a Kaiju that shakes the ground when it thinks. Your browser is a Hydra with one head per tab process. Unix terms, taken literally: zombies shuffle until the Reaper collects them, orphans are picked up by Grandma Init, and a process stopped with Ctrl-Z sits frozen in a block of ice.
 

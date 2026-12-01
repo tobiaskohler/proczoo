@@ -1388,7 +1388,7 @@ dependencies = [
 
 [[package]]
 name = "proczoo"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -1410,7 +1410,7 @@ dependencies = [
 
 [[package]]
 name = "proczoo-assets"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "png",
@@ -1422,7 +1422,7 @@ dependencies = [
 
 [[package]]
 name = "proczoo-core"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -1430,7 +1430,7 @@ dependencies = [
 
 [[package]]
 name = "proczoo-mcp"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "jiff",
@@ -1447,7 +1447,7 @@ dependencies = [
 
 [[package]]
 name = "proczoo-motion"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 dependencies = [
  "proczoo-core",
  "proczoo-zoo",
@@ -1455,7 +1455,7 @@ dependencies = [
 
 [[package]]
 name = "proczoo-probe"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "proczoo-core",
@@ -1464,7 +1464,7 @@ dependencies = [
 
 [[package]]
 name = "proczoo-render"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 dependencies = [
  "base64",
  "gif",
@@ -1473,7 +1473,7 @@ dependencies = [
 
 [[package]]
 name = "proczoo-stage"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 dependencies = [
  "font8x8",
  "proczoo-assets",
@@ -1486,7 +1486,7 @@ dependencies = [
 
 [[package]]
 name = "proczoo-zoo"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 dependencies = [
  "anyhow",
  "proczoo-core",
